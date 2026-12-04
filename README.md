@@ -4,6 +4,10 @@ ReviveBasket is a free Windows tool that gets back files you deleted from the Re
 
 This repository hosts the release builds and their checksums. It is a beta: please report problems (see below).
 
+## Where it works best
+
+Hard disks and USB sticks formatted as NTFS. On an SSD, which is the C: drive of most recent PCs, Windows usually erases emptied files within seconds (TRIM), so they come back empty or not at all. On C: it can still get back files that Windows kept in a restore point.
+
 ## Before you start: act quickly
 
 When the Recycle Bin is emptied, Windows marks the space as free. Every new file written to that drive can take the place of a deleted one. On a system drive (C:) we saw a deleted file's record reused about one second after the bin was emptied.
@@ -19,7 +23,7 @@ Get `ReviveBasket-<version>.zip` from the [Releases](../../releases) page. Each 
 The program is not code-signed yet, so Windows SmartScreen or your antivirus may show a warning. Before you run it, check the zip against the published checksum. In PowerShell:
 
 ```powershell
-Get-FileHash .\ReviveBasket-0.1.0.zip -Algorithm SHA256
+Get-FileHash .\ReviveBasket-0.1.7.zip -Algorithm SHA256
 ```
 
 Unzip it and keep the whole `ReviveBasket` folder together: `ReviveBasket.exe` needs the files next to it. There is nothing to install. Reading a drive directly needs administrator rights, so the program asks for them when it starts.
@@ -36,8 +40,9 @@ The window is available in 11 languages (**Language** menu).
 
 - Works on NTFS drives (internal disks, external disks and USB sticks formatted as NTFS) on Windows 10 and 11 (tested on Windows 11), including BitLocker drives that are unlocked.
 - Finds files and folders that went through the Recycle Bin and were then emptied, or removed from the bin one at a time.
+- On USB sticks, where Windows has no Recycle Bin, also finds files that were deleted directly.
 - Marks a file when its content looks blank or overwritten, so you know which ones may not open.
-- Does not find files deleted with Shift+Delete, and does not read FAT32 or exFAT drives.
+- On other drives, does not find files deleted with Shift+Delete. Does not read FAT32 or exFAT drives.
 - On many SSDs, Windows erases freed space shortly after deletion (TRIM). The program warns you when the drive is an SSD; files from such a drive often come back empty.
 - Recovery is never guaranteed. The longer the drive is used after emptying the bin, the less comes back.
 
